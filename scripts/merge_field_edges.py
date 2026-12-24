@@ -3,9 +3,9 @@ import numpy as np
 import glob
 import os
 
-folder_path = os.path.dirname(os.path.abspath(__file__))
+folder_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "data", "fields")
 
-search_pattern = os.path.join(folder_path, "*field_cooccurrence_edges.csv")
+search_pattern = os.path.join(folder_path, "cooccurrence_by_year", "*field_cooccurrence_edges.csv")
 all_files = glob.glob(search_pattern)
 
 if not all_files:

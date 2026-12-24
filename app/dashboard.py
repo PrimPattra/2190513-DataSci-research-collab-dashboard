@@ -17,14 +17,18 @@ selected_year = st.sidebar.selectbox(
 
 st.title(f'{selected_year}')
 
+DATA_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'data')
+AFFIL_DIR = os.path.join(DATA_DIR, 'affiliation')
+FIELDS_DIR = os.path.join(DATA_DIR, 'fields')
+
 if selected_year == '2018-2023':
-    file_path = 'split_field_frequency.csv'
-    file_name = 'merged_summed_affiliation.csv'
-    field_path = 'merged_field_edges_summed.csv'
+    file_path = os.path.join(FIELDS_DIR, 'split_field_frequency.csv')
+    file_name = os.path.join(AFFIL_DIR, 'merged_summed_affiliation.csv')
+    field_path = os.path.join(FIELDS_DIR, 'merged_field_edges_summed.csv')
 else:
-    file_path = f'field_data/field_data{selected_year}_addmain.csv'
-    file_name = f'colab_affiliation/{selected_year}_colab_affiliation.csv'
-    field_path = f'field_cooccurrence_edges/{selected_year}field_cooccurrence_edges.csv'
+    file_path = os.path.join(FIELDS_DIR, 'frequency_by_year', f'field_data{selected_year}_addmain.csv')
+    file_name = os.path.join(AFFIL_DIR, 'by_year', f'{selected_year}_colab_affiliation.csv')
+    field_path = os.path.join(FIELDS_DIR, 'cooccurrence_by_year', f'{selected_year}field_cooccurrence_edges.csv')
 
 if os.path.exists(file_path):
     df_split = pd.read_csv(file_path)

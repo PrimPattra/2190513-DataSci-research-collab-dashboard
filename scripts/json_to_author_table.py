@@ -4,8 +4,13 @@ import os
 import glob
 import pandas as pd 
 
-folder_path = r"D:\CU\2-1\DS\Project-Final\Dashboard"  # path to folder containing Scopus JSON files
-output_file = "data2018_addmain.csv"
+PROJECT_ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+YEAR = "2018"
+
+folder_path = os.path.join(PROJECT_ROOT, "data", "raw", YEAR)  # folder containing Scopus JSON files
+output_dir = os.path.join(PROJECT_ROOT, "data", "tables")
+os.makedirs(output_dir, exist_ok=True)
+output_file = os.path.join(output_dir, f"data{YEAR}_addmain.csv")
 
 files = glob.glob(os.path.join(folder_path, "*"))
 print(f"พบไฟล์ JSON ทั้งหมด {len(files)} ไฟล์")
