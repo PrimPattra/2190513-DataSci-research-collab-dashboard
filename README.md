@@ -88,14 +88,12 @@ The app loads the model from revision `refs/pr/13`, which has the weights in `sa
 
 ### Large data files
 
-Two files are over GitHub's 100 MB limit and are not in the repo. Download them and put them in `data/affiliation/`:
+Two files are over GitHub's 100 MB limit and are not in the repo.
 
 | File | Size | Used by |
 | --- | --- | --- |
 | `merged_summed_affiliation.csv` | 117 MB | Dashboard, **2018-2023** (all years) view |
 | `total_colab_affiliation_2018_2023.csv` | 104 MB | Source data only (not needed to run) |
-
-Download: _add link here_
 
 Without `merged_summed_affiliation.csv`, the dashboard still works when you pick a single year.
 
